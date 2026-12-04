@@ -68,15 +68,15 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <p class="lead">Your chosen stack, mapped to the project rules.</p>
 <div class="tw"><table><tr><th>Layer</th><th>Choice</th><th>Why / rule</th></tr>
 <tr><td>Backend</td><td>.NET 11, C#, ASP.NET Core Minimal APIs</td><td>Fast, OpenAPI built in, easy to test</td></tr>
-<tr><td>ORM</td><td>EF Core 11, explicit migrations</td><td>Not applied at app startup (C5)</td></tr>
+<tr><td>ORM</td><td>EF Core 11, explicit migrations</td><td>Not applied at app startup</td></tr>
 <tr><td>Database</td><td>SQL Server (Docker container)</td><td>Sequence for CAR numbers, <code>rowversion</code> for concurrency, <code>datetimeoffset</code> for UTC</td></tr>
-<tr><td>Frontend</td><td>Angular 22, standalone components, signals</td><td>Meets "Angular 20+"; WCAG 2.2 AA</td></tr>
+<tr><td>Frontend</td><td>Angular 22, standalone components, signals</td><td>Meets "Angular 20+"</td></tr>
 <tr><td>Orchestration</td><td>.NET Aspire (AppHost)</td><td>One command starts app + SQL</td></tr>
-<tr><td>Auth</td><td>Pick one: ASP.NET Core Identity (local login), Google, or Microsoft personal</td><td>Cookie session + CSRF; app-managed roles</td></tr>
+<tr><td>Auth</td><td>Pick one: ASP.NET Core Identity (local login), Google, or Microsoft personal</td><td>app-managed roles</td></tr>
 <tr><td>Files</td><td>Local private folder behind <code>IAttachmentStore</code></td><td>Simplest; swappable behind the interface</td></tr>
 <tr><td>Messaging</td><td>Notification email</td><td>Behind <code>IEmailSender</code>; fake sender in tests</td></tr>
 <tr><td>Telemetry</td><td>OpenTelemetry → Application Insights</td><td>Health at <code>/health</code>, <code>/health/ready</code></td></tr>
-<tr><td>Tests</td><td>xUnit, WebApplicationFactory, fakes, <code>FakeTimeProvider</code></td><td>Required B4 tests</td></tr></table></div>
+<tr><td>Tests</td><td>xUnit, WebApplicationFactory, fakes </td><td>Required B4 tests</td></tr></table></div>
 </section>
 
 <section id="clean"><h2><span>3</span>Clean architecture</h2>
@@ -124,14 +124,14 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <path d="M300 96 V160 H465 V188" class="lr" marker-end="url(#ar2)"/><text x="330" y="176" class="m">T8 any open state → cancel (Approver + comment)</text>
 <text x="10" y="30" class="m">T1 Initiator</text><text x="140" y="30" class="m">T2 Owner</text><text x="268" y="30" class="m">T3 Owner</text><text x="408" y="30" class="m">T4 Owner</text><text x="568" y="30" class="m">T5 Owner</text><text x="716" y="30" class="m">T6 Approver</text></svg></div>
 <div class="tw" style="margin-top:12px"><table><tr><th>ID</th><th>Transition</th><th>Who</th><th>Required</th><th>Email</th></tr>
-<tr><td>T1</td><td>Draft → Open</td><td>Initiator</td><td>All core fields, owner, approver, due date ≥ today</td><td>Owner, Approver + Teams</td></tr>
+<tr><td>T1</td><td>Draft → Open</td><td>Initiator</td><td>All core fields, owner, approver, due date ≥ today</td><td>Owner, Approver</td></tr>
 <tr><td>T2</td><td>Open → Containment</td><td>Owner</td><td>–</td><td>–</td></tr>
 <tr><td>T3</td><td>→ Root cause</td><td>Owner</td><td>Containment action</td><td>–</td></tr>
 <tr><td>T4</td><td>→ Corrective action</td><td>Owner</td><td>Root cause</td><td>–</td></tr>
 <tr><td>T5</td><td>→ Verification</td><td>Owner</td><td>Corrective action plan</td><td>Approver</td></tr>
-<tr><td>T6</td><td>→ Closed</td><td>Approver</td><td>Verification notes</td><td>Initiator, Owner + Teams</td></tr>
+<tr><td>T6</td><td>→ Closed</td><td>Approver</td><td>Verification notes</td><td>Initiator, Owner</td></tr>
 <tr><td>T7</td><td>Verification → Corrective action</td><td>Approver</td><td>Comment</td><td>Owner</td></tr>
-<tr><td>T8</td><td>Any open → Cancelled</td><td>Approver</td><td>Comment</td><td>Initiator, Owner + Teams</td></tr></table></div></section>
+<tr><td>T8</td><td>Any open → Cancelled</td><td>Approver</td><td>Comment</td><td>Initiator, Owner</td></tr></table></div></section>
 
 <section id="data"><h2><span>6</span>Data model</h2>
 <p class="lead">Four tables carry the whole MVP. History is append-only; the outbox is written in the same transaction as the change.</p>
@@ -140,7 +140,7 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <text x="285" y="66">Id · Number (CAR-YYYY-NNNN, sequence)</text><text x="285" y="84">Title · Description · Source · Severity</text><text x="285" y="102">Plant · Line · PartNumber</text><text x="285" y="120">Status · OwnerId · ApproverId · InitiatorId</text><text x="285" y="138">DueDate · CreatedAt · ClosedAt</text><text x="285" y="156">Containment · RootCause · ActionPlan</text><text x="285" y="174">VerificationNotes</text><text x="285" y="196" class="m">RowVersion (optimistic concurrency → 409)</text>
 <rect x="10" y="20" width="220" height="130" rx="12" class="bx"/><text x="25" y="44" class="b">AppUser</text><text x="25" y="66">Id · DisplayName · Email</text><text x="25" y="84">Roles: Initiator / Owner / Approver</text><text x="25" y="104" class="m">Admin or bootstrap grants roles</text><text x="25" y="122" class="m">No self-granting</text>
 <rect x="570" y="20" width="220" height="110" rx="12" class="bg"/><text x="585" y="44" class="b">CarHistory (append-only)</text><text x="585" y="66">CarId · Timestamp · UserId</text><text x="585" y="84">Action · From → To</text><text x="585" y="102">Field · Old · New · Comment</text>
-<rect x="570" y="160" width="220" height="150" rx="12" class="bp"/><text x="585" y="184" class="b">CarAttachment</text><text x="585" y="206">FileName (display only)</text><text x="585" y="224">StoredName (GUID) · Sha256</text><text x="585" y="242">ContentType · SizeBytes</text><text x="585" y="260">UploadedBy/At</text><text x="585" y="278">DeletedBy/At (soft delete)</text>
+<rect x="570" y="160" width="220" height="150" rx="12" class="bp"/><text x="585" y="184" class="b">CarAttachment</text><text x="585" y="206">FileName (display only)</text><text x="585" y="224">StoredName (GUID)</text><text x="585" y="242">ContentType · SizeBytes</text><text x="585" y="260">UploadedBy/At</text><text x="585" y="278">DeletedBy/At (soft delete)</text>
 <rect x="270" y="235" width="260" height="85" rx="12" class="bo"/><text x="285" y="259" class="b">NotificationOutbox</text><text x="285" y="279">Channel · Recipient · PayloadJson</text><text x="285" y="297">Attempts · NextAttemptAt · SentAt</text><text x="285" y="313" class="m">DedupKey UNIQUE</text>
 <path d="M230 85 H268" class="ln"/><path d="M530 70 H568" class="ln"/><path d="M530 190 H568" class="ln"/><path d="M400 210 V233" class="ln"/>
 <text x="233" y="78" class="m">1</text><text x="545" y="64" class="m">∞</text><text x="545" y="184" class="m">∞</text><text x="406" y="226" class="m">∞</text></svg></div>
@@ -182,7 +182,7 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <div class="card"><span class="tag t-o">G5</span><h3>Safe notifications</h3><p>Redirect setting replaces every recipient outside production. No long text.</p></div>
 </div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Attachment pipeline</h3>
-<p style="margin:0;color:var(--mut)">Stream upload → size ≤ 25 MB and ≤ 20 files → extension allow-list (JPG, PNG, HEIC, PDF, DOCX, XLSX, PPTX, TXT, CSV) → <b>magic-byte check</b> → store as GUID name → SHA-256 → history row. Download only via API with <code>Content-Disposition: attachment</code> and <code>nosniff</code>. No SAS or public links.</p></div></section>
+<p style="margin:0;color:var(--mut)">Stream upload → size ≤ 25 MB and ≤ 20 files → extension allow-list (JPG, PNG, HEIC, PDF, DOCX, XLSX, PPTX, TXT, CSV) → store as GUID name → history row. Download only via API with <code>Content-Disposition: attachment</code> and <code>nosniff</code>. No SAS or public links.</p></div></section>
 
 <section id="api"><h2><span>9</span>API contract and Angular app</h2>
 <div class="tw"><table><tr><th>Method</th><th>Route (/api/v1)</th><th>Purpose</th></tr>
