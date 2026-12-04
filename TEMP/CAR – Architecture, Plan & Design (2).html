@@ -86,7 +86,7 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <rect x="10" y="10" width="470" height="380" rx="22" class="bp"/><text x="28" y="34" class="b">Outer ring: Infrastructure and Web (details, replaceable)</text>
 <rect x="60" y="56" width="370" height="290" rx="20" class="ba"/><text x="78" y="80" class="b">Application (use cases)</text>
 <rect x="110" y="104" width="270" height="200" rx="18" class="bg"/><text x="128" y="128" class="b">Domain (pure C#, no dependencies)</text>
-<text x="128" y="154">CarWorkflow (state machine)</text><text x="128" y="174">NotificationRules (table)</text><text x="128" y="194">Attachment rules (size, type, magic)</text><text x="128" y="214">Car, CarHistory, Outbox entities</text>
+<text x="128" y="154">CarWorkflow (state machine)</text><text x="128" y="174">NotificationRules (table)</text><text x="128" y="194">Attachment rules (size, type)</text><text x="128" y="214">Car, CarHistory, Outbox entities</text>
 <text x="128" y="244" class="m">Needs nothing: no EF, no ASP.NET</text><text x="128" y="262" class="m">Defines interfaces: ICurrentUser, TimeProvider,</text><text x="128" y="278" class="m">IAttachmentStore, IEmailSender</text>
 <text x="78" y="326" class="m">Handlers: CreateCar, Transition, Upload, Dashboard, authorise</text>
 <text x="28" y="372" class="m">Infrastructure: EF Core 11 · audit · file store · notification email · dispatcher · reminder job</text>
@@ -196,7 +196,7 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <div class="card"><span class="tag t-o">G5</span><h3>Safe notifications</h3><p>Redirect setting replaces every recipient outside production. No long text.</p></div>
 </div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Attachment pipeline</h3>
-<p style="margin:0;color:var(--mut)">Stream upload → size ≤ 25 MB and ≤ 20 files → extension allow-list (JPG, PNG, HEIC, PDF, DOCX, XLSX, PPTX, TXT, CSV) → <b>magic-byte check</b> → store as GUID name → SHA-256 → history row. Download only via API with <code>Content-Disposition: attachment</code> and <code>nosniff</code>. No SAS or public links.</p></div></section>
+<p style="margin:0;color:var(--mut)">Stream upload → size ≤ 25 MB and ≤ 20 files → extension allow-list (JPG, PNG, HEIC, PDF, DOCX, XLSX, PPTX, TXT, CSV) → store as GUID name → SHA-256 → history row. Download only via API with <code>Content-Disposition: attachment</code> and <code>nosniff</code>. No SAS or public links.</p></div></section>
 
 <section id="api"><h2><span>9</span>API contract and Angular app</h2>
 <div class="tw"><table><tr><th>Method</th><th>Route (/api/v1)</th><th>Purpose</th></tr>
