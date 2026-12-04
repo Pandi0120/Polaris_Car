@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -419,7 +420,12 @@ public sealed class WorkOrderService : IWorkOrderService
 
     private static void EnsureConcurrency(WorkOrder workOrder, string concurrencyToken)
     {
-        if (!Guid.TryParse(concurrencyToken, out var token) || token != workOrder.ConcurrencyToken)
+        if (!Guid.TryParse(concurrencyToken, out var token))
+        {
+            throw new ValidationException("ConcurrencyToken must be a valid GUID.");
+        }
+
+        if (token != workOrder.ConcurrencyToken)
         {
             throw new ConflictException("The work order has been updated by another user. Refresh and try again.");
         }

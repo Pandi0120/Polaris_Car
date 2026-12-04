@@ -1,5 +1,7 @@
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using PolarisCar.Domain.Entities;
 using PolarisCar.Domain.Enums;
@@ -24,7 +26,25 @@ public static class DbInitializer
         var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DbInitializer");
 
         await dbContext.Database.EnsureCreatedAsync(cancellationToken);
-        if (await dbContext.Users.AnyAsync(cancellationToken))
+
+        bool usersExist;
+        try
+        {
+            usersExist = await dbContext.Users.AnyAsync(cancellationToken);
+        }
+        catch (SqlException exception) when (
+            exception.Number == 208 &&
+            scope.ServiceProvider.GetRequiredService<IHostEnvironment>().IsDevelopment())
+        {
+            logger.LogWarning("The development database '{Database}' has no application schema; recreating it.",
+                dbContext.Database.GetDbConnection().Database);
+
+            await dbContext.Database.EnsureDeletedAsync(cancellationToken);
+            await dbContext.Database.EnsureCreatedAsync(cancellationToken);
+            usersExist = await dbContext.Users.AnyAsync(cancellationToken);
+        }
+
+        if (usersExist)
         {
             return;
         }

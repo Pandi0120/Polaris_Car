@@ -38,7 +38,16 @@ public sealed class NotificationOutboxDispatcher : BackgroundService
                 _logger.LogError(exception, "Notification outbox processing failed.");
             }
 
-            await Task.Delay(TimeSpan.FromSeconds(15), stoppingToken);
+            //await Task.Delay(TimeSpan.FromSeconds(15), stoppingToken);
+            try
+            {
+                await Task.Delay(TimeSpan.FromSeconds(15), stoppingToken);
+            }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                break;
+            }
+
         }
     }
 

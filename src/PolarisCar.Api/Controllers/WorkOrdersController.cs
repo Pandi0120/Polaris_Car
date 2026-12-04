@@ -72,7 +72,7 @@ public sealed class WorkOrdersController : ControllerBase
     /// <summary>
     /// Gets a single work order detail payload.
     /// </summary>
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}", Name = nameof(GetByIdAsync))]
     [ProducesResponseType(typeof(WorkOrderDetailDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -100,7 +100,7 @@ public sealed class WorkOrdersController : ControllerBase
 
         var actor = _currentUserAccessor.GetCurrent();
         var response = await _workOrderService.CreateAsync(actor, request, cancellationToken);
-        return CreatedAtAction(nameof(GetByIdAsync), new { id = response.Id }, response);
+        return CreatedAtRoute(nameof(GetByIdAsync), new { id = response.Id }, response);
     }
 
     /// <summary>
