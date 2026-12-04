@@ -68,15 +68,15 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <p class="lead">Your chosen stack, mapped to the project rules.</p>
 <div class="tw"><table><tr><th>Layer</th><th>Choice</th><th>Why / rule</th></tr>
 <tr><td>Backend</td><td>.NET 11, C#, ASP.NET Core Minimal APIs</td><td>Fast, OpenAPI built in, easy to test</td></tr>
-<tr><td>ORM</td><td>EF Core 11, explicit migrations</td><td>Not applied at app startup (C5)</td></tr>
-<tr><td>Database</td><td>SQL Server</td><td>Sequence for CAR numbers, <code>rowversion</code> for concurrency, <code>datetimeoffset</code> for UTC</td></tr>
-<tr><td>Frontend</td><td>Angular 22, standalone components, signals</td><td>Meets "Angular 20+"; WCAG 2.2 AA</td></tr>
+<tr><td>ORM</td><td>EF Core 11, explicit migrations</td><td>Not applied at app startup</td></tr>
+<tr><td>Database</td><td>SQL Server (Docker container)</td><td>Sequence for CAR numbers, <code>rowversion</code> for concurrency, <code>datetimeoffset</code> for UTC</td></tr>
+<tr><td>Frontend</td><td>Angular 22, standalone components, signals</td><td>Meets "Angular 20+"</td></tr>
 <tr><td>Orchestration</td><td>.NET Aspire (AppHost)</td><td>One command starts app + SQL</td></tr>
-<tr><td>Auth</td><td>Pick one: ASP.NET Core Identity (local login)</td><td>Cookie session + CSRF; app-managed roles</td></tr>
+<tr><td>Auth</td><td>Pick one: ASP.NET Core Identity (local login), Google, or Microsoft personal</td><td>app-managed roles</td></tr>
 <tr><td>Files</td><td>Local private folder behind <code>IAttachmentStore</code></td><td>Simplest; swappable behind the interface</td></tr>
 <tr><td>Messaging</td><td>Notification email</td><td>Behind <code>IEmailSender</code>; fake sender in tests</td></tr>
 <tr><td>Telemetry</td><td>OpenTelemetry → Application Insights</td><td>Health at <code>/health</code>, <code>/health/ready</code></td></tr>
-<tr><td>Tests</td><td>xUnit, WebApplicationFactory</td><td>Required B4 tests</td></tr></table></div>
+<tr><td>Tests</td><td>xUnit, WebApplicationFactory, fakes </td><td>Required B4 tests</td></tr></table></div>
 </section>
 
 <section id="clean"><h2><span>3</span>Clean architecture</h2>
@@ -97,9 +97,9 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <path d="M635 100 V128" class="ln" marker-end="url(#ar)"/><path d="M635 190 V218" class="ln" marker-end="url(#ar)"/><path d="M635 280 V308" class="ln" marker-end="url(#ar)"/>
 <text x="645" y="118" class="m">calls</text><text x="645" y="208" class="m">uses</text><text x="645" y="298" class="m">implements</text></svg></div>
 <div class="grid" style="margin-top:12px">
-<div class="card"><h3>Rule 1</h3><p>UI and API never touch the database directly. They call Application.</p></div>
-<div class="card"><h3>Rule 2</h3><p>Workflow lives in one class. The UI asks the API what actions are allowed; it never re-implements rules.</p></div>
-<div class="card"><h3>Rule 3</h3><p>Transitions are commands (<code>POST …/transitions</code>), never a free edit of <code>status</code>.</p></div>
+<div class="card"><h3>Rule 1</h3><p>Controllers never touch the database. They call a service; only repositories use the <code>DbContext</code>.</p></div>
+<div class="card"><h3>Rule 2</h3><p>Services depend on repository interfaces, so tests swap in fake repositories.</p></div>
+<div class="card"><h3>Rule 3</h3><p>Workflow lives in one class. Transitions are commands (<code>POST …/transitions</code>), never a free edit of <code>status</code>.</p></div>
 </div></section>
 
 <section id="runtime"><h2><span>4</span>Runtime view</h2>
@@ -109,7 +109,7 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <rect x="175" y="30" width="330" height="270" rx="16" class="ba"/><text x="192" y="55" class="b">CAR Web App (localhost HTTPS)</text>
 <rect x="195" y="70" width="140" height="44" rx="8" class="bx"/><text x="205" y="97">Angular 22 (static)</text>
 <rect x="345" y="70" width="140" height="44" rx="8" class="bo"/><text x="355" y="97">/api/v1 + OpenAPI</text>
-<rect x="195" y="130" width="290" height="44" rx="8" class="bg"/><text x="205" y="157">Application + Domain (rules)</text>
+<rect x="195" y="130" width="290" height="44" rx="8" class="bg"/><text x="205" y="157">Service layer + Domain (rules)</text>
 <rect x="195" y="190" width="140" height="44" rx="8" class="bp"/><text x="205" y="217">OutboxDispatcher</text>
 <rect x="345" y="190" width="140" height="44" rx="8" class="bp"/><text x="355" y="217">ReminderJob (daily)</text>
 <text x="195" y="262" class="m">Both are BackgroundServices, run while</text><text x="195" y="278" class="m">the local app is running (single instance)</text>
@@ -154,7 +154,7 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <text x="285" y="66">Id · Number (CAR-YYYY-NNNN, sequence)</text><text x="285" y="84">Title · Description · Source · Severity</text><text x="285" y="102">Plant · Line · PartNumber</text><text x="285" y="120">Status · OwnerId · ApproverId · InitiatorId</text><text x="285" y="138">DueDate · CreatedAt · ClosedAt</text><text x="285" y="156">Containment · RootCause · ActionPlan</text><text x="285" y="174">VerificationNotes</text><text x="285" y="196" class="m">RowVersion (optimistic concurrency → 409)</text>
 <rect x="10" y="20" width="220" height="130" rx="12" class="bx"/><text x="25" y="44" class="b">AppUser</text><text x="25" y="66">Id · DisplayName · Email</text><text x="25" y="84">Roles: Initiator / Owner / Approver</text><text x="25" y="104" class="m">Admin or bootstrap grants roles</text><text x="25" y="122" class="m">No self-granting</text>
 <rect x="570" y="20" width="220" height="110" rx="12" class="bg"/><text x="585" y="44" class="b">CarHistory (append-only)</text><text x="585" y="66">CarId · Timestamp · UserId</text><text x="585" y="84">Action · From → To</text><text x="585" y="102">Field · Old · New · Comment</text>
-<rect x="570" y="160" width="220" height="150" rx="12" class="bp"/><text x="585" y="184" class="b">CarAttachment</text><text x="585" y="206">FileName (display only)</text><text x="585" y="224">StoredName (GUID) ·</text><text x="585" y="242">ContentType · SizeBytes</text><text x="585" y="260">UploadedBy/At</text><text x="585" y="278">DeletedBy/At (soft delete)</text>
+<rect x="570" y="160" width="220" height="150" rx="12" class="bp"/><text x="585" y="184" class="b">CarAttachment</text><text x="585" y="206">FileName (display only)</text><text x="585" y="224">StoredName (GUID) · Sha256</text><text x="585" y="242">ContentType · SizeBytes</text><text x="585" y="260">UploadedBy/At</text><text x="585" y="278">DeletedBy/At (soft delete)</text>
 <rect x="270" y="235" width="260" height="85" rx="12" class="bo"/><text x="285" y="259" class="b">NotificationOutbox</text><text x="285" y="279">Channel · Recipient · PayloadJson</text><text x="285" y="297">Attempts · NextAttemptAt · SentAt</text><text x="285" y="313" class="m">DedupKey UNIQUE</text>
 <path d="M230 85 H268" class="ln"/><path d="M530 70 H568" class="ln"/><path d="M530 190 H568" class="ln"/><path d="M400 210 V233" class="ln"/>
 <text x="233" y="78" class="m">1</text><text x="545" y="64" class="m">∞</text><text x="545" y="184" class="m">∞</text><text x="406" y="226" class="m">∞</text></svg></div>
@@ -168,18 +168,18 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <p class="lead">The most likely judge question (T1.1). Everything inside the transaction succeeds or fails together.</p>
 <div class="fig"><svg viewBox="0 0 820 400" role="img" aria-label="Sequence diagram for closing a CAR">
 <g class="b"><rect x="10" y="10" width="110" height="32" rx="8" class="bx"/><text x="38" y="31">Angular</text>
-<rect x="170" y="10" width="110" height="32" rx="8" class="bo"/><text x="200" y="31">API</text>
-<rect x="330" y="10" width="130" height="32" rx="8" class="bg"/><text x="345" y="31">Workflow</text>
-<rect x="510" y="10" width="110" height="32" rx="8" class="bp"/><text x="535" y="31">SQL</text>
+<rect x="170" y="10" width="110" height="32" rx="8" class="bo"/><text x="195" y="31">Controller</text>
+<rect x="330" y="10" width="130" height="32" rx="8" class="bg"/><text x="365" y="31">Service</text>
+<rect x="510" y="10" width="110" height="32" rx="8" class="bp"/><text x="528" y="31">Repo + SQL</text>
 <rect x="670" y="10" width="130" height="32" rx="8" class="ba"/><text x="680" y="31">Dispatcher</text></g>
 <path d="M65 42 V390 M225 42 V390 M395 42 V390 M565 42 V390 M735 42 V390" class="ld"/>
 <path d="M65 75 H223" class="ln" marker-end="url(#ar)"/><text x="75" y="68" class="m">POST /transitions {Closed, notes}</text>
 <text x="232" y="100" class="m">1 session user → roles, 401/403</text>
-<path d="M225 115 H393" class="ln" marker-end="url(#ar)"/><text x="235" y="108" class="m">2 can this user do T6?</text>
+<path d="M225 115 H393" class="ln" marker-end="url(#ar)"/><text x="235" y="108" class="m">2 controller calls service</text>
 <text x="402" y="140" class="m">3 Verification→Closed, Approver, notes set?</text>
 <path d="M393 155 H227" class="ln" marker-end="url(#ar)"/><text x="260" y="170" class="m">allowed / refused (409, 403)</text>
 <rect x="215" y="185" width="360" height="100" rx="10" class="bg" style="fill-opacity:.5"/><text x="228" y="203" class="b">One transaction</text>
-<path d="M225 222 H563" class="ln" marker-end="url(#ar)"/><text x="235" y="216" class="m">4 update Car (RowVersion check)</text>
+<path d="M225 222 H563" class="ln" marker-end="url(#ar)"/><text x="235" y="216" class="m">4 repository saves Car (RowVersion)</text>
 <text x="235" y="244" class="m">5 insert CarHistory + 6 insert Outbox rows</text><text x="235" y="268" class="m">COMMIT (or rollback everything)</text>
 <path d="M223 305 H67" class="ln" marker-end="url(#ar)"/><text x="75" y="298" class="m">200 OK / 409 "CAR changed, reload"</text>
 <path d="M735 325 H567" class="ln" marker-end="url(#ar)"/><text x="580" y="318" class="m">7 poll due rows</text>
@@ -196,7 +196,7 @@ footer{margin-top:50px;color:var(--mut);font-size:.82rem;text-align:center}
 <div class="card"><span class="tag t-o">G5</span><h3>Safe notifications</h3><p>Redirect setting replaces every recipient outside production. No long text.</p></div>
 </div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Attachment pipeline</h3>
-<p style="margin:0;color:var(--mut)">Stream upload → size ≤ 25 MB and ≤ 20 files → extension allow-list (JPG, PNG, HEIC, PDF, DOCX, XLSX, PPTX, TXT, CSV) → store as GUID name → SHA-256 → history row. Download only via API with <code>Content-Disposition: attachment</code> and <code>nosniff</code>. No SAS or public links.</p></div></section>
+<p style="margin:0;color:var(--mut)">Stream upload → size ≤ 25 MB and ≤ 20 files → extension allow-list (JPG, PNG, HEIC, PDF, DOCX, XLSX, PPTX, TXT, CSV) → <b>magic-byte check</b> → store as GUID name → SHA-256 → history row. Download only via API with <code>Content-Disposition: attachment</code> and <code>nosniff</code>. No SAS or public links.</p></div></section>
 
 <section id="api"><h2><span>9</span>API contract and Angular app</h2>
 <div class="tw"><table><tr><th>Method</th><th>Route (/api/v1)</th><th>Purpose</th></tr>
