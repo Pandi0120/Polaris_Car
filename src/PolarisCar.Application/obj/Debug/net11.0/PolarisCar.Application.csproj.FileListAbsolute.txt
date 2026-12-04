@@ -1,0 +1,16 @@
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\bin\Debug\net11.0\PolarisCar.Application.deps.json
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\bin\Debug\net11.0\PolarisCar.Application.dll
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\bin\Debug\net11.0\PolarisCar.Application.pdb
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\bin\Debug\net11.0\PolarisCar.Domain.dll
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\bin\Debug\net11.0\PolarisCar.Domain.pdb
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisCar.Application.csproj.AssemblyReference.cache
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisCar.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisCar.Application.AssemblyInfoInputs.cache
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisCar.Application.AssemblyInfo.cs
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisCar.Application.csproj.CoreCompileInputs.cache
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisCar.Application.sourcelink.json
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisC.0616E76C.Up2Date
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisCar.Application.dll
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\refint\PolarisCar.Application.dll
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\PolarisCar.Application.pdb
+C:\Users\singh\source\repos\Polaris_Car\src\PolarisCar.Application\obj\Debug\net11.0\ref\PolarisCar.Application.dll
